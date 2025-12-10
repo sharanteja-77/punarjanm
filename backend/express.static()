@@ -1,0 +1,3 @@
+app.use(express.static('../frontend/public'));
+'rest_framework',
+'api',

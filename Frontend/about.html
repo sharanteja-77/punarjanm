@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us – Punarjanm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header><center>
+    
+    <a href="index.html"><img src="logo.jpg" alt="Punarjanm Logo" class="logo" height="120" width="120" justify="center"/></a>
+    </center>
+    <a href="about.html" class="button">About Us</a>
+    <h1>About Punarjanm</h1>
+  </header>
+
+  <main>
+    <section class="about">
+      <h2>Our Mission</h2>
+      <p>Punarjanm is a movement to transform waste into opportunity. We work with artisans, laborers, and students to create sustainable products from discarded materials—giving new life to both resources and communities.</p>
+
+      <h2>Our Story</h2>
+      <p>Founded in Hyderabad, Punarjanm began as a college initiative to address local waste and unemployment. Today, it’s a growing platform for eco-conscious innovation and social impact.</p>
+
+      <h2>Our Values</h2>
+      <!-- Inside <body> of about.html -->
+     <section class="team">
+     <h2>Meet Our Team</h2>
+     <button onclick="document.getElementById('team-info').style.display='block'">Show Team Info</button>
+
+     <div id="team-info" style="display:none; margin-top: 20px;">
+     <p>We work with artisans and volunteers from Kukatpally, Malkajgiri, and Jagathgirigutta to create sustainable products and awareness campaigns.</p>
+     </div>
+     </section>
+     <section class="about">
+     <h2>MEET US</h2>
+     <p>Punarjanm123@gmail.com</p>
+    <h2>phone</h2>
+     <p>+91xxxxxxxxxx</p>
+     <div id="artisan-info" style="display:none; margin-top:20px; background:#f0f0f0; padding:15px; border-radius:10px;">
+     <p>This artisan from Kukatpally transforms discarded cloth into beautiful bags and decor. Their work inspires our community to see value in what was once waste.</p>
+     <script>
+  window.addEventListener('load', () => {
+    const logoutBtn = document.createElement('button');
+    logoutBtn.textContent = 'Logout';
+    logoutBtn.style.cssText = 'position:fixed;top:20px;right:20px;padding:10px 20px;background:#c62828;color:white;border:none;border-radius:5px;cursor:pointer;z-index:1000;';
+    logoutBtn.onclick = () => window.location.href = '/auth/logout';
+    document.body.appendChild(logoutBtn);
+  });
+    </script>
+    </div>
+    </section>
+
+      <ul>
+        <li>🌱 Sustainability</li>
+        <li>🤝 Community Empowerment</li>
+        <li>🎨 Creativity & Craftsmanship</li>
+        <li>📚 Education & Awareness</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Punarjanm Project | Made with ❤️ in Hyderabad</p>
+  </footer>
+</body>
+</html>

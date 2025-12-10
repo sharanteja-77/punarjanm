@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Punarjanm – Waste to Worth</title>
+  <style>
+/* Your existing CSS remains same — animations added inside */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #F5F5DC;
+  margin: 0;
+  padding: 2rem;
+  color: #2c3e50;
+  animation: fadePage 0.9s ease-out;
+}
+
+/* Fade-in page */
+@keyframes fadePage {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h1, h2 {
+  text-align: center;
+  color: #228B22;
+  animation: slideDown 1s ease-out;
+}
+
+/* Heading slide-down */
+@keyframes slideDown {
+  from { opacity:0; transform: translateY(-20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* Animated buttons */
+button {
+  background: #228B22;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 0.5rem;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+button:hover {
+  background: #1a6d1a;
+  transform: scale(1.08);
+}
+button:active {
+  transform: scale(0.95);
+}
+
+/* Summary Cards */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+/* Floating animation for cards */
+.card {
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  min-width: 180px;
+  text-align: center;
+  animation: floatCard 2.5s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Dashboard logs slide-in */
+.log {
+  background: #D2B48C;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  animation: slideLog 0.6s ease-out;
+}
+
+@keyframes slideLog {
+  from { opacity:0; transform: translateX(-20px); }
+  to { opacity:1; transform: translateX(0); }
+}
+
+/* Form animation */
+#wasteFormContainer {
+  animation: fadeForm 0.8s ease-out;
+}
+
+@keyframes fadeForm {
+  from { opacity:0; transform: scale(0.95); }
+  to { opacity:1; transform: scale(1); }
+}
+
+/* Testimonial animations */
+.testimonial {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+  animation: fadeTestimonial 0.8s ease-out;
+}
+
+@keyframes fadeTestimonial {
+  from { opacity:0; transform: translateY(15px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.testimonial:hover {
+  transform: scale(1.03);
+}
+
+/* Section fade transition */
+section {
+  animation: fadeSection 0.7s ease-out;
+}
+
+@keyframes fadeSection {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+
+</head>
+<body>
+  <h1>🌱 Punarjanm – Waste to Worth</h1>
+
+  <div style="text-align:center; margin-bottom:2rem;">
+    <button onclick="showSection('dashboard')">📊 Material Recovery Dashboard</button>
+    <button onclick="showSection('testimonials')">💬 Community Testimonials</button>
+  </div>
+
+  <!-- Dashboard Section -->
+  <section id="dashboard" style="display:none;">
+    <h2>Material Recovery Dashboard</h2>
+    <div class="summary" id="summary"></div>
+    <div class="logs" id="logs"></div>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <button onclick="toggleWasteForm()">➕ Submit Waste</button>
+    </div>
+
+    <div id="wasteFormContainer" style="display:none; margin-top:2rem;">
+      <form id="logForm">
+        <select name="type" required>
+          <option value="">Select Waste Type</option>
+          <option value="Plastic">Plastic</option>
+          <option value="Organic">Organic</option>
+          <option value="E-waste">E-waste</option>
+          <option value="Textile">Textile</option>
+        </select>
+        <input type="number" name="weightKg" placeholder="Weight (kg)" required />
+        <input type="text" name="source" placeholder="Source (e.g. Kukatpally Market)" />
+        <input type="text" name="transformedInto" placeholder="Transformed Into (e.g. Eco-bricks)" />
+        <button type="submit">Submit</button>
+        <div id="logSuccess" style="margin-top:1rem;"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" style="display:none;">
+  <h2>Community Testimonials</h2>
+  <div class="wall" id="wall"></div>
+  <div class="empty" id="emptyMessage" style="text-align:center; color:#999; margin-top:1rem;">Loading testimonials...</div>
+</section>
+
+  <script>
+    function showSection(id) {
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('testimonials').style.display = 'none';
+      document.getElementById(id).style.display = 'block';
+
+      if (id === 'dashboard') loadDashboard();
+      if (id === 'testimonials') loadTestimonials();
+    }
+
+    function toggleWasteForm() {
+      const formContainer = document.getElementById('wasteFormContainer');
+      const toggleButton = document.querySelector('[onclick="toggleWasteForm()"]');
+
+      if (formContainer.style.display === 'none' || formContainer.style.display === '') {
+        formContainer.style.display = 'block';
+        toggleButton.textContent = '❌ Hide Form';
+        formContainer.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        formContainer.style.display = 'none';
+        toggleButton.textContent = '➕ Submit Waste';
+      }
+    }
+
+    const logForm = document.getElementById('logForm');
+    const logSuccess = document.getElementById('logSuccess');
+
+    logForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = logForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const formData = new FormData(logForm);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('/waste', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          logForm.reset();
+          logSuccess.textContent = '✅ Waste log submitted successfully!';
+          logSuccess.style.color = 'green';
+          loadDashboard();
+        } else {
+          logSuccess.textContent = '❌ Submission failed. Please try again.';
+          logSuccess.style.color = 'red';
+        }
+      } catch (err) {
+        console.error('Log error:', err);
+        logSuccess.textContent = '❌ Network error. Please check your connection.';
+        logSuccess.style.color = 'red';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit';
+        logSuccess.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    function loadDashboard() {
+      fetch('/waste')
+        .then(res => res.json())
+        .then(data => {
+          const summary = {};
+          data.forEach(log => {
+            summary[log.type] = (summary[log.type] || 0) + log.weightKg;
+          });
+
+          const summaryDiv = document.getElementById('summary');
+          summaryDiv.innerHTML = Object.entries(summary).map(([type, total]) => `
+            <div class="card">
+              <h3>${type}</h3>
+              <p>${total.toFixed(2)} kg</p>
+            </div>
+          `).join('');
+
+          const logsDiv = document.getElementById('logs');
+          logsDiv.innerHTML = data.map(log => `
+            <div class="log">
+              <h4>${log.type} – ${log.weightKg} kg</h4>
+              <p><strong>Source:</strong> ${log.source || 'Unknown'}</p>
+              <p><strong>Transformed Into:</strong> ${log.transformedInto || 'N/A'}</p>
+              <p><small>${new Date(log.date).toLocaleDateString()}</small></p>
+            </div>
+          `).join('');
+        });
+    }
+
+    function loadTestimonials() {
+      fetch('/contact/testimonials')
+        .then(res => res.json())
+        .then(data => {
+          const wall = document.getElementById('wall');
+          const emptyMessage = document.getElementById('emptyMessage');
+
+          if (data.length === 0) {
+            emptyMessage.textContent = 'No testimonials yet. Be the first to share your story!';
+            return;
+          }
+
+          emptyMessage.style.display = 'none';
+          wall.innerHTML = data.map(msg => `
+            <div class="testimonial">
+              <h3>${msg.name}</h3>
+              <p>${msg.message}</p>
+              <small>${new Date(msg.createdAt).toLocaleDateString()}</small>
+            </div>
+          `).join('');
+        })
+        .catch(err => {
+          console.error('Error loading testimonials:', err);
+          document.getElementById('emptyMessage').textContent = 'Unable to load testimonials.';
+        });
+    }
+  </script>
+  <script>
+  window.addEventListener('load', () => {
+    const logoutBtn = document.createElement('button');
+    logoutBtn.textContent = 'Logout';
+    logoutBtn.style.cssText = 'position:fixed;top:20px;right:20px;padding:10px 20px;background:#c62828;color:white;border:none;border-radius:5px;cursor:pointer;z-index:1000;';
+    logoutBtn.onclick = () => window.location.href = '/auth/logout';
+    document.body.appendChild(logoutBtn);
+  });
+</script>
+</body>
+</html>

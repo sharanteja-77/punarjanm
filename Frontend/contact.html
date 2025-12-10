@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Us – Punarjanm</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #F5F5DC;
+      padding: 2rem;
+      color: #2c3e50;
+      animation: fadeBg 1.0s ease-in;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #228B22;
+      animation: fadeDown 1s ease-out;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      background: rgba(255,255,255,0.65);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+      border: 1px solid rgba(135, 206, 235, 0.4);
+      backdrop-filter: blur(6px);
+
+      /* 🔥 Interactive entry animation */
+      animation: formFade 1.2s ease-out;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin: 0.5rem 0;
+      border: 1px solid #D2B48C;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.8);
+      transition: all 0.3s ease;
+    }
+
+    /* 🔥 Focus glow animation */
+    input:focus, textarea:focus {
+      border-color: #87CEEB;
+      box-shadow: 0 0 10px rgba(135, 206, 235, 0.7);
+      transform: scale(1.02);
+    }
+
+    button {
+      background: #228B22;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.25s ease;
+    }
+
+    /* 🔥 Button press animation */
+    button:hover {
+      background: #87CEEB;
+      color: #000;
+      transform: scale(1.03);
+    }
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .success {
+      text-align: center;
+      color: #228B22;
+      margin-top: 1rem;
+      font-weight: 600;
+      opacity: 0;
+      animation: fadeSuccess 0.8s ease-out forwards;
+    }
+
+    /* ---------------------------- */
+    /* 🔥 ANIMATION KEYFRAMES BELOW */
+    /* ---------------------------- */
+
+    @keyframes fadeBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes formFade {
+      0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeSuccess {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <h1>Contact Us</h1>
+
+  <form id="contactForm">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <textarea name="message" rows="5" placeholder="Your Message or Story" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <div class="success" id="successMessage"></div>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        if (result.status === 'success') {
+          form.reset();
+          successMessage.textContent = 'Thank you! Your message has been received.';
+        } else {
+          successMessage.textContent = 'Something went wrong. Please try again.';
+        }
+      } catch (err) {
+        successMessage.textContent = 'Error sending message.';
+      }
+    });
+  </script>
+
+</body>
+</html>

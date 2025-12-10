@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Eco Portal</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url('https://images.pexels.com/photos/142497/pexels-photo-142497.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: 380px;
+      padding: 32px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.3);
+      animation: fadeIn 1s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eco-icon {
+      width: 70px;
+      display: block;
+      margin: auto;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      text-align: center;
+      color: white;
+      font-size: 30px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-shadow: 0px 2px 4px rgba(0,0,0,0.4);
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,255,255,0.95);
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(0,150,0,0.4);
+      transform: scale(1.02);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2ecc71;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #27ae60;
+      transform: translateY(-2px);
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .links a {
+      color: #d5ffd8;
+      text-decoration: underline;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .links a:hover {
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <img class="eco-icon" src="logo.jpg">
+    <h2>Eco Login</h2>
+
+    <form action="/login" method="POST">
+      <div class="input-group">
+        <input type="text" name="username" placeholder="Enter Username" required>
+      </div>
+
+      <div class="input-group">
+        <input type="password" name="password" placeholder="Enter Password" required>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <div class="links">
+        <a href="signup.html">Create Account</a><br>
+        <a href="forgot.html">Forgot Password?</a>
+      </div>
+    </form>
+  </div>
+  <form action="{% url 'login' %}" method="POST">
+    {% csrf_token %}
+  </form>
+
+</body>
+</html>
